@@ -1,0 +1,24 @@
+# BrickOne — robots.txt
+# https://brickone.in/robots.txt
+# Last updated: 2026-06-06
+
+User-agent: *
+Allow: /
+Disallow: /js/app-auth.js
+Disallow: /js/app-state.js
+
+# Allow Googlebot & Bingbot full access
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+# Sitemap location
+Sitemap: https://brickone.in/sitemap.xml
