@@ -1,0 +1,29 @@
+
+/* SIDEBAR */
+.sidebar{width:210px;min-width:210px;background:var(--sidebar);display:flex;flex-direction:column;padding:24px 0;height:100vh}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 20px 32px}
+.brand-icon{width:32px;height:32px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.brand-name{color:#fff;font-size:17px;font-weight:600;font-family:'Space Grotesk',sans-serif}
+.nav{padding:0 10px;flex:1}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;color:#a0a0a0;font-size:13px;margin-bottom:2px;transition:all .2s}
+.nav-item:hover{background:rgba(255,255,255,0.07);color:#ddd}
+.nav-item.active{background:rgba(255,255,255,0.1);color:#fff}
+.nav-item .icon{font-size:14px;width:18px;text-align:center}
+.nav-divider{height:1px;background:rgba(255,255,255,0.07);margin:12px 10px}
+.sidebar-bottom{padding:10px 10px 0}
+.theme-nav{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;color:#a0a0a0;font-size:13px;transition:all .2s}
+.theme-nav:hover{background:rgba(255,255,255,0.07);color:#ddd}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 0}
+.topbar-left h2{font-size:19px;font-weight:600;font-family:'Space Grotesk',sans-serif}
+.topbar-left p{font-size:11px;color:var(--text3);margin-top:2px}
+.topbar-right{font-size:11px;color:var(--text3);background:var(--card);padding:6px 14px;border-radius:8px;border:1px solid var(--border)}
+
+/* CONTENT */
+.content{flex:1;overflow-y:auto;padding:16px 24px 24px;display:flex;flex-wrap:wrap;gap:18px}
+.page-foot{order:99;flex:1 0 100%;width:100%;border-top:1px solid var(--border);margin-top:4px;padding:10px 4px 2px}
+.col-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.col-side{width:260px;min-width:260px;display:flex;flex-direction:column;gap:14px}
+

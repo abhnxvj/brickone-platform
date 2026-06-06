@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Clarity Analytics -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "x1gyf56zpy");
+  </script>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-C2FV3ZWP15"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-C2FV3ZWP15');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrickOne | The First Brick of Every Dream</title>
+  <link rel="icon" type="image/svg+xml" href="vectorised-1780399416233.svg">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Polyfills (CDN fallbacks — must load before app scripts) -->
+  <script src="js/app-polyfills.js"></script>
+
+  <!-- ═══════════════════════════════
+       CSS — load order matters:
+       1. variables  (tokens used by everything else)
+       2. layout     (page shell)
+       3. components (cards, sliders, charts, table…)
+       4. dark-mode  (overrides on top of components)
+       5. responsive (mobile overrides on top of all)
+       6. auth       (overlay + nudge popup)
+  ═══════════════════════════════ -->
+  <link rel="stylesheet" href="css/app-variables.css">
+  <link rel="stylesheet" href="css/app-layout.css">
+  <link rel="stylesheet" href="css/app-components.css">
+  <link rel="stylesheet" href="css/app-dark-mode.css">
+  <link rel="stylesheet" href="css/app-responsive.css">
+  <link rel="stylesheet" href="css/app-auth.css">
+</head>
+<body>
+
+<!-- AUTH OVERLAY -->
+<div id="authOverlay">
+  <div class="auth-wrap">
+
+    <!-- LEFT PANEL -->
+    <div class="auth-sidebar">
+      <div class="auth-brand">
+        <img src="data:image/png;base64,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" alt="BrickOne" style="height:20px;width:auto;display:block;" />
+      </div>
+      <p class="auth-sidebar-tagline">Know More. Pay Less.</p>
+      <div class="auth-sidebar-features">
+        <div class="auth-feat"><div class="auth-feat-dot"></div>EMI & amortization planner</div>
+        <div class="auth-feat"><div class="auth-feat-dot"></div>Buy vs Rent analysis</div>
+        <div class="auth-feat"><div class="auth-feat-dot"></div>MF vs Real Estate comparison</div>
+        <div class="auth-feat"><div class="auth-feat-dot"></div>EMI stress ratio & income analysis</div>
+        <div class="auth-feat"><div class="auth-feat-dot"></div>Save & share scenarios</div>
+      </div>
+    </div>
+
+    <!-- SKIP / CLOSE BUTTON -->
+    <button id="authCloseBtn" onclick="skipAuthAsGuest()" title="Close" style="position:absolute;top:-14px;right:-14px;width:34px;height:34px;border-radius:50%;border:2px solid #ddd;background:#fff;color:#555;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,0.18)" onmouseover="this.style.background='#f4f6f9';this.style.color='#111';this.style.borderColor='#999'" onmouseout="this.style.background='#fff';this.style.color='#555';this.style.borderColor='#ddd'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:block"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-main">
+      <div class="auth-tabs">
+        <div class="auth-tab on" id="atab-login" onclick="authSwitchTab('login')">Sign in</div>
+        <div class="auth-tab" id="atab-signup" onclick="authSwitchTab('signup')">Create account</div>
+      </div>
+
+      <div class="auth-body">
+
+        <!-- LOGIN VIEW -->
+        <div class="auth-view on" id="aview-login">
+          <div id="loginFormWrap">
+            <div class="auth-heading">Welcome back</div>
+            <div class="auth-sub">Sign in to access your saved loan scenarios</div>
+            <div class="auth-grid single">
+              <div class="auth-field">
+                <div class="auth-label">Email address</div>
+                <input class="auth-input" type="email" id="l-em" placeholder="rahul@gmail.com" autocomplete="email">
+                <div class="auth-err" id="l-em-err">Enter a valid email address</div>
+              </div>
+              <div class="auth-field">
+                <div class="auth-label">Password <a onclick="authShowForgot()">Forgot password?</a></div>
+                <div class="auth-input-wrap">
+                  <input class="auth-input" type="password" id="l-pw" placeholder="Your password" autocomplete="current-password" style="padding-right:36px">
+                  <button class="auth-eye" onclick="authTogglePw('l-pw','l-eye')" aria-label="toggle"><span id="l-eye" style="display:inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.5"/></svg></span></button>
+                </div>
+                <div class="auth-err" id="l-pw-err">Password is required</div>
+                <div class="auth-err" id="l-cred-err">Incorrect email or password. Try again.</div>
+              </div>
+            </div>
+            <button class="auth-btn" id="l-btn" onclick="authDoLogin()">Sign in →</button>
+            <div class="auth-pb" id="l-pb"><div class="auth-pbi" id="l-pbi"></div></div>
+            <div class="auth-divider"><span></span><p>or</p><span></span></div>
+            <button class="auth-google" onclick="authGoogleLogin()">
+              <svg width="15" height="15" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              Continue with Google
+            </button>
+            <div class="auth-err" id="l-google-err" style="display:none;margin-top:8px;text-align:center">Google sign-in unavailable. Please use email &amp; password.</div>
+          </div>
+
+          <!-- LOGIN SUCCESS -->
+          <div class="auth-success" id="loginSuccess">
+            <div class="auth-success-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;vertical-align:-0.14em;display:inline-block;flex:none;color:#1a7f4b"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
+            <div style="font-size:16px;font-weight:600;font-family:'Space Grotesk',sans-serif;color:var(--text);margin-bottom:4px">Signed in!</div>
+            <div style="font-size:11px;color:var(--text3);margin-bottom:18px">Loading your dashboard...</div>
+            <div class="auth-user-badge" id="loginUserBadge">
+              <div class="auth-avatar" id="loginAvatar">R</div>
+              <div>
+                <div class="auth-user-info" id="loginUserName">Rahul Sharma</div>
+                <div class="auth-user-email" id="loginUserEmail">rahul@gmail.com</div>
+              </div>
+            </div>
+            <button class="auth-btn" style="max-width:200px;margin-top:14px" onclick="authEnterApp()">Go to dashboard →</button>
+          </div>
+        </div>
+
+        <!-- SIGNUP VIEW -->
+        <div class="auth-view" id="aview-signup">
+          <div id="signupFormWrap">
+            <div class="auth-heading">Create your account</div>
+            <div class="auth-sub">Free forever · No credit card needed</div>
+            <div class="auth-grid">
+              <div class="auth-field">
+                <div class="auth-label">First name</div>
+                <input class="auth-input" type="text" id="s-fn" placeholder="Rahul">
+                <div class="auth-err" id="s-fn-err">Enter your first name</div>
+              </div>
+              <div class="auth-field">
+                <div class="auth-label">Last name</div>
+                <input class="auth-input" type="text" id="s-ln" placeholder="Sharma">
+              </div>
+              <div class="auth-field">
+                <div class="auth-label">Age</div>
+                <input class="auth-input" type="number" id="s-age" placeholder="25" min="16" max="100">
+                <div class="auth-err" id="s-age-err">Enter your age (16–100)</div>
+              </div>
+              <div class="auth-field full">
+                <div class="auth-label">Email address</div>
+                <input class="auth-input" type="email" id="s-em" placeholder="rahul@gmail.com" autocomplete="email">
+                <div class="auth-err" id="s-em-err">Enter a valid email</div>
+                <div class="auth-err" id="s-dup-err" style="display:none;background:#fff3f3;border:1px solid #f5c6c6;border-radius:8px;padding:8px 11px;color:#c0392b;font-size:11px;line-height:1.5">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg> An account with this email already exists. 
+                  <span onclick="authSwitchToLogin(document.getElementById('s-em').value)" style="color:var(--blue);cursor:pointer;text-decoration:underline;font-weight:500">Sign in instead →</span>
+                </div>
+              </div>
+              <div class="auth-field full">
+                <div class="auth-label">Password</div>
+                <div class="auth-input-wrap">
+                  <input class="auth-input" type="password" id="s-pw" placeholder="Min. 8 characters" autocomplete="new-password" style="padding-right:36px">
+                  <button class="auth-eye" onclick="authTogglePw('s-pw','s-eye')" aria-label="toggle"><span id="s-eye" style="display:inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.5"/></svg></span></button>
+                </div>
+                <div class="auth-strength"><div class="auth-sbar" id="sb1"></div><div class="auth-sbar" id="sb2"></div><div class="auth-sbar" id="sb3"></div><div class="auth-sbar" id="sb4"></div></div>
+                <div class="auth-pwdhint" id="s-pwdhint">Use 8+ chars, a number &amp; a symbol</div>
+                <div class="auth-err" id="s-pw-err">Password must be at least 8 characters</div>
+              </div>
+            </div>
+            <button class="auth-btn" id="s-btn" onclick="authDoSignup()">Create account →</button>
+            <div class="auth-pb" id="s-pb"><div class="auth-pbi" id="s-pbi"></div></div>
+          </div>
+
+          <!-- SIGNUP SUCCESS -->
+          <div class="auth-success" id="signupSuccess">
+            <div class="auth-success-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;vertical-align:-0.14em;display:inline-block;flex:none;color:#1a7f4b"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
+            <div style="font-size:16px;font-weight:600;font-family:'Space Grotesk',sans-serif;color:var(--text);margin-bottom:4px">Account created!</div>
+            <div style="font-size:11px;color:var(--text3);margin-bottom:18px">Welcome to BrickOne. Your scenarios will be saved automatically.</div>
+            <div class="auth-user-badge" id="signupUserBadge">
+              <div class="auth-avatar" id="signupAvatar">R</div>
+              <div>
+                <div class="auth-user-info" id="signupUserName">Rahul Sharma</div>
+                <div class="auth-user-email" id="signupUserEmail">rahul@gmail.com</div>
+              </div>
+            </div>
+            <button class="auth-btn" style="max-width:200px;margin-top:14px" onclick="authEnterApp()">Start calculating →</button>
+          </div>
+        </div>
+
+        <!-- FORGOT PASSWORD VIEW -->
+        <div class="auth-view" id="aview-forgot">
+          <div class="auth-forgot-back" onclick="authShowLogin()">← Back to sign in</div>
+          <div class="auth-heading">Reset password</div>
+          <div class="auth-sub">Enter your email and we'll send a reset link</div>
+          <div class="auth-grid single">
+            <div class="auth-field">
+              <div class="auth-label">Email address</div>
+              <input class="auth-input" type="email" id="fg-em" placeholder="rahul@gmail.com">
+              <div class="auth-err" id="fg-err">Enter a valid email</div>
+            </div>
+          </div>
+          <button class="auth-btn" onclick="authDoReset()">Send reset link →</button>
+        </div>
+
+        <!-- RESET SENT VIEW -->
+        <div class="auth-view" id="aview-sent">
+          <div style="text-align:center;padding:20px 0">
+            <div style="margin-bottom:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:32px;height:32px;vertical-align:-0.14em;display:inline-block;flex:none"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+            <div class="auth-heading">Check your inbox</div>
+            <div class="auth-sub" style="margin-bottom:20px">Reset link sent to <strong id="fg-sent-email"></strong>. Expires in 15 minutes.</div>
+            <button class="auth-btn" style="max-width:200px;margin:0 auto" onclick="authShowLogin()">← Back to sign in</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+  <div class="auth-skip-wrap">
+    <button class="auth-skip-btn" onclick="skipAuthAsGuest()">Continue without signing up — use as guest</button>
+  </div>
+</div>
+<!-- END AUTH OVERLAY -->
+
+<!-- SIGNUP NUDGE POPUP -->
+<div id="signupNudge">
+  <div class="nudge-accent"></div>
+  <div class="nudge-body" style="position:relative">
+    <div class="nudge-close" onclick="dismissNudge(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    <div class="nudge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7M8 21v-6h8v6"/></svg></div>
+    <div class="nudge-title">Save your numbers</div>
+    <div class="nudge-sub">You've been calculating — sign up free to never lose your work.</div>
+    <div class="nudge-perks">
+      <div class="nudge-perk"><span class="nudge-perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M4 9a8 8 0 0 1 13-3l3 3M20 15a8 8 0 0 1-13 3l-3-3"/><path d="M20 4v5h-5M4 20v-5h5"/></svg></span> Your inputs auto-save — no re-entering data</div>
+      <div class="nudge-perk"><span class="nudge-perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:-0.14em;display:inline-block;flex:none"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span> Pick up where you left off on any device</div>
+      <div class="nudge-perk"><span class="nudge-perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></span> Compare multiple loan scenarios side-by-side</div>
+      <div class="nudge-perk"><span class="nudge-perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:-0.14em;display:inline-block;flex:none"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5M9 3h6"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M3 12v3M21 12v3"/></svg></span> Save and revisit your scenarios with your account</div>
+    </div>
+    <button class="nudge-cta" onclick="nudgeOpenSignup()">Create free account →</button>
+    <button class="nudge-later" onclick="dismissNudge(false)">Maybe later</button>
+  </div>
+</div>
+
+<!-- USER BADGE IN TOPBAR (shown after login) -->
+<div id="userTopBadge" style="display:none"></div>
+
+<!-- SETTINGS MODAL -->
+<div id="settingsModal" style="display:none;position:fixed;inset:0;z-index:998;background:rgba(0,0,0,0.4);align-items:center;justify-content:center" onclick="if(event.target===this)closeSettings()">
+  <div style="background:var(--card);border-radius:20px;width:100%;max-width:440px;box-shadow:0 8px 40px rgba(0,0,0,0.18);overflow:hidden">
+    <!-- Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 24px 16px;border-bottom:1px solid var(--border)">
+      <div>
+        <div style="font-size:16px;font-weight:600;font-family:'Space Grotesk',sans-serif;color:var(--text)">Settings</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">Manage your account & preferences</div>
+      </div>
+      <button onclick="closeSettings()" style="background:var(--bg);border:1px solid var(--border);border-radius:8px;width:30px;height:30px;cursor:pointer;color:var(--text2);font-size:15px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <!-- Body -->
+    <div style="padding:20px 24px">
+      <!-- Account section -->
+      <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:10px">Account</div>
+      <div style="background:var(--bg);border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <div class="auth-avatar" id="settingsAvatar" style="width:40px;height:40px;font-size:16px;flex-shrink:0">R</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:600;color:var(--text)" id="settingsName">Rahul Sharma</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px" id="settingsEmail">rahul@gmail.com</div>
+        </div>
+      </div>
+      <!-- Preferences -->
+      <div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:10px">Preferences</div>
+      <div style="background:var(--bg);border-radius:12px;overflow:hidden;margin-bottom:16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border)">
+          <div>
+            <div style="font-size:12px;color:var(--text);font-weight:500">Dark mode</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:1px">Switch to dark theme</div>
+          </div>
+          <div onclick="toggleThemeFromSettings()" id="settingsThemeToggle" style="width:38px;height:22px;border-radius:11px;background:var(--border);cursor:pointer;position:relative;transition:background .2s">
+            <div id="settingsThemeThumb" style="width:18px;height:18px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,0.2)"></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px">
+          <div>
+            <div style="font-size:12px;color:var(--text);font-weight:500">Currency</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:1px">Indian Rupee (₹)</div>
+          </div>
+          <div style="font-size:11px;color:var(--text3);background:var(--card);padding:4px 10px;border-radius:6px;border:1px solid var(--border)">₹ INR</div>
+        </div>
+      </div>
+      <!-- Sign out -->
+      <button onclick="authSignOut()" style="width:100%;padding:11px;border:1px solid #f5c6c6;border-radius:10px;background:#fff3f3;color:#c0392b;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M14 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 12H3M6 8l-3 4 3 4"/></svg> Sign out of BrickOne
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="sidebar">
+  <div class="brand">
+    <img src="data:image/png;base64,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" alt="BrickOne" style="height:18px;width:auto;display:block;" />
+
+  </div>
+  <nav class="nav">
+    <div class="nav-item" onclick="if(typeof goHome==='function')goHome();else window.location.href='index.html';" id="nav-home"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M3 12L12 4l9 8"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-5h4v5h4a1 1 0 0 0 1-1v-9"/></svg></span> Home</div>
+    <div class="nav-divider" style="margin:6px 10px"></div>
+    <div class="nav-item active"onclick="navTool('loan')" id="nav-loan"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-0.14em;display:inline-block;flex:none"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h1M12 11h1M16 11v4.5M8 15h1M12 15h1"/></svg></span> Loan Calculator</div>
+    <div class="nav-item" onclick="navTool('afford')" id="nav-afford"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M4 7h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6.5A1.5 1.5 0 0 1 4.5 5H16"/><circle cx="16.5" cy="13" r="1.2"/></svg></span> EMI Affordability</div>
+    <div class="nav-item" onclick="navTool('buyvrent')" id="nav-buyvrent"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></span> Buy vs Rent</div>
+    <div class="nav-item" onclick="navTool('invest')" id="nav-invest"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></span> Investment Analysis</div>
+    <div class="nav-divider"></div>
+    <div class="nav-item" onclick="openSettings()"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-0.14em;display:inline-block;flex:none"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span> Settings</div>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="theme-nav" id="themeBtn"><span style="display:inline-flex;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span> Dark Mode</div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="hamburger" id="hamburger" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="topbar-left">
+        <h2 id="pageTitle">Home Loan Dashboard</h2>
+        <p id="pageSubtitle">EMI calculator, prepayment, mutual fund SIP & stress ratio</p>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="topbar-right" id="loanTag">₹50L · 20yr · 8.5%</div>
+      <!-- GUEST SIGN IN BUTTON -->
+      <div id="guestSignInBtn" style="display:none">
+        <button onclick="guestOpenAuth()" style="padding:6px 14px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:11px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500;transition:background .15s" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='var(--card)'">Sign in / Sign up</button>
+      </div>
+      <!-- USER DROPDOWN -->
+      <div id="userTopBadge2" style="display:none;position:relative">
+        <div onclick="toggleUserMenu()" style="display:flex;align-items:center;gap:7px;padding:5px 10px 5px 7px;background:var(--card);border-radius:8px;border:1px solid var(--border);cursor:pointer;user-select:none" title="Your account">
+          <div class="auth-avatar" id="topAvatar2" style="width:22px;height:22px;font-size:10px">R</div>
+          <span style="font-size:11px;color:var(--text)" id="topUserName2">Rahul</span>
+          <span style="font-size:9px;color:var(--text3);margin-left:1px">▾</span>
+        </div>
+        <div id="userDropdown" style="display:none;position:absolute;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);min-width:180px;overflow:hidden;z-index:500">
+          <!-- User info header -->
+          <div style="padding:12px 14px 10px;border-bottom:1px solid var(--border)">
+            <div style="font-size:12px;font-weight:600;color:var(--text)" id="dropUserName">Rahul Sharma</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:2px" id="dropUserEmail">rahul@gmail.com</div>
+          </div>
+          <!-- Menu items -->
+          <div style="padding:6px">
+            <div onclick="openSettings()" style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--text2);font-size:12px;transition:background .15s" onmouseover="this.style.background='var(--bg)'" onmouseout="this.style.background='transparent'">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;vertical-align:-0.14em;display:inline-block;flex:none"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg> Settings
+            </div>
+            <div onclick="authSignOut()" style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;color:#c0392b;font-size:12px;transition:background .15s" onmouseover="this.style.background='#fff3f3'" onmouseout="this.style.background='transparent'">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M14 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 12H3M6 8l-3 4 3 4"/></svg> Sign out
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: LOAN -->
+  <div class="content" id="page-loan">
+  <!-- MOBILE OTHER TOOLS CARD -->
+  <div class="mobile-tools-card">
+    <div class="mobile-tools-title">Try Our Other Tools</div>
+    <div class="mobile-tools-grid">
+      <button class="mobile-tool-btn active-tool" onclick="navTool('loan')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h1M12 11h1M16 11v4.5M8 15h1M12 15h1"/></svg></span>
+        <span class="mtb-label">Loan Calculator</span>
+      </button>
+      <button class="mobile-tool-btn" onclick="navTool('afford')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><path d="M4 7h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6.5A1.5 1.5 0 0 1 4.5 5H16"/><circle cx="16.5" cy="13" r="1.2"/></svg></span>
+        <span class="mtb-label">EMI Affordability</span>
+      </button>
+      <button class="mobile-tool-btn" onclick="navTool('buyvrent')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></span>
+        <span class="mtb-label">Buy vs Rent</span>
+      </button>
+      <button class="mobile-tool-btn" onclick="navTool('invest')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></span>
+        <span class="mtb-label">Investment Analysis</span>
+      </button>
+    </div>
+  </div>
+  <div class="page-foot"><p style="margin:0;font-family:'DM Sans',sans-serif;font-size:9.5px;line-height:1.5;color:var(--text3);text-align:center;letter-spacing:0.01em;">BrickOne is an early beta project. We work hard to provide accurate results and keep improving them, but we do not guarantee that any data, calculation, or projection shown is accurate, complete, or current. All figures are for general informational purposes only and are not financial, investment, tax, or legal advice. Individual results will vary, so please verify independently and consult a qualified professional before making any financial decision. BrickOne accepts no liability for decisions made based on this tool.</p></div>
+    <div class="col-main">
+
+      <!-- STAT CARDS -->
+      <div class="stat-cards">
+        <div class="stat-card green">
+          <div class="stat-lbl">Monthly EMI</div>
+          <div class="stat-val" id="sc_emi">—</div>
+          <div class="stat-sub">Fixed for loan tenure</div>
+        </div>
+        <div class="stat-card yellow">
+          <div class="stat-lbl">Total Interest</div>
+          <div class="stat-val" id="sc_int">—</div>
+          <div class="stat-sub" id="sc_int_sub">Over 20 years</div>
+        </div>
+        <div class="stat-card neutral">
+          <div class="stat-lbl">Total Payment</div>
+          <div class="stat-val" id="sc_total">—</div>
+          <div class="stat-sub">Principal + Interest</div>
+        </div>
+      </div>
+
+      <!-- CALCULATOR -->
+      <div class="calc-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Loan Calculator</div>
+            <div class="card-sub">Adjust sliders or type values directly to update all figures instantly</div>
+          </div>
+        </div>
+
+        <div class="slider-grid">
+          <!-- COL 1: LOAN PARAMS -->
+          <div class="param-col">
+            <div class="col-section-title">Loan Parameters</div>
+            <div class="sl-row">
+              <div class="sl-top">
+                <span class="sl-name">Loan Amount</span>
+                <div class="sl-val-wrap"><input class="num-input" id="loan_num" value="5000000" style="width:80px"><span class="sl-val" style="display:none" id="lv">₹50L</span></div>
+              </div>
+              <input type="range" id="loan" min="500000" max="20000000" step="50000" value="5000000">
+            </div>
+            <div class="sl-row">
+              <div class="sl-top">
+                <span class="sl-name">Interest Rate (%)</span>
+                <div class="sl-val-wrap"><input class="num-input" id="rate_num" value="8.5" style="width:55px"> <span style="font-size:11px;color:var(--text2)">%</span></div>
+              </div>
+              <input type="range" id="rate" min="0" max="20" step="0.1" value="8.5">
+            </div>
+            <div class="sl-row">
+              <div class="sl-top">
+                <span class="sl-name">Tenure (years)</span>
+                <div class="sl-val-wrap"><input class="num-input" id="tenure_num" value="20" style="width:48px"> <span style="font-size:11px;color:var(--text2)">yrs</span></div>
+              </div>
+              <input type="range" id="tenure" min="1" max="30" step="1" value="20">
+            </div>
+          </div><!-- end param-col -->
+
+          <!-- COL 2: PREPAYMENT -->
+          <div class="param-col">
+            <div class="col-section-title">Prepayment</div>
+            <div class="toggle-row">
+              <div class="tog on" id="tNone" onclick="setP('none')">None</div>
+              <div class="tog" id="tLump" onclick="setP('lump')">Lump Sum</div>
+              <div class="tog" id="tMonthly" onclick="setP('monthly')">Monthly</div>
+            </div>
+            <div id="prepayFields" style="display:none">
+              <div class="sl-row">
+                <div class="sl-top">
+                  <span class="sl-name" id="paLabel">Amount</span>
+                  <div class="sl-val-wrap"><input class="num-input" id="prepay_num" value="500000" style="width:75px"></div>
+                </div>
+                <input type="range" id="prepay" min="0" max="2000000" step="10000" value="500000">
+              </div>
+              <div class="sl-row" id="pstartRow">
+                <div class="sl-top">
+                  <span class="sl-name">Start from Month #</span>
+                  <div class="sl-val-wrap"><input class="num-input" id="pstart_num" value="1" style="width:48px"></div>
+                </div>
+                <input type="range" id="pstart" min="1" max="240" step="1" value="1">
+              </div>
+              <div class="sl-row" id="pmRow" style="display:none">
+                <div class="sl-top">
+                  <span class="sl-name">At Month #</span>
+                  <div class="sl-val-wrap"><input class="num-input" id="pmonth_num" value="12" style="width:48px"></div>
+                </div>
+                <input type="range" id="pmonth" min="1" max="240" step="1" value="12">
+              </div>
+              <div class="sl-row">
+                <div class="sl-top">
+                  <span class="sl-name">Prepayment Charge (%)</span>
+                  <div class="sl-val-wrap"><input class="num-input" id="pcharge_num" value="0" style="width:48px"> <span style="font-size:11px;color:var(--text2)">%</span></div>
+                </div>
+                <input type="range" id="pcharge" min="0" max="5" step="0.25" value="0">
+              </div>
+              <p class="prepay-note">RBI mandates 0% charge on floating rate loans. Fixed rate: 1–2%.</p>
+            </div>
+          </div><!-- end param-col -->
+
+          <!-- COL 3: MUTUAL FUND SIP (replaced Key Metrics) -->
+          <div class="param-col" style="border-top:3px solid var(--mf);overflow-y:auto;max-height:320px">
+            <div class="col-section-title" style="color:var(--mf);display:flex;align-items:center;gap:6px">
+              <span style="width:7px;height:7px;border-radius:50%;background:var(--mf);display:inline-block;flex-shrink:0"></span>
+              Mutual Fund SIP
+              <span style="font-size:9px;padding:2px 7px;background:#ede9f8;color:var(--mf);border-radius:10px;font-weight:500">Parallel Investment</span>
+            </div>
+            <div style="font-size:10px;color:var(--text2);margin-bottom:8px;line-height:1.5">Invest a SIP alongside your EMI. When fund value ≥ balance, foreclose early.</div>
+            <div class="mf-toggle">
+              <div class="mf-tog on" id="mfOff" onclick="setMF(false)">Off</div>
+              <div class="mf-tog" id="mfOn" onclick="setMF(true)">Enable SIP</div>
+            </div>
+            <div id="mfFields" style="display:none">
+              <div class="sl-row">
+                <div class="sl-top">
+                  <span class="sl-name">Monthly SIP</span>
+                  <div class="sl-val-wrap"><input class="num-input" id="sip_num" value="10000" style="width:72px"></div>
+                </div>
+                <input type="range" id="sipAmt" min="1000" max="100000" step="500" value="10000">
+              </div>
+              <div class="sl-row">
+                <div class="sl-top">
+                  <span class="sl-name">Expected CAGR (%)</span>
+                  <div class="sl-val-wrap"><input class="num-input" id="cagr_num" value="12" style="width:48px"> <span style="font-size:11px;color:var(--text2)">%</span></div>
+                </div>
+                <input type="range" id="sipCagr" min="4" max="25" step="0.5" value="12">
+              </div>
+              <div class="sl-row">
+                <div class="sl-top">
+                  <span class="sl-name">Start from Month #</span>
+                  <div class="sl-val-wrap"><input class="num-input" id="sipStart_num" value="1" style="width:48px"></div>
+                </div>
+                <input type="range" id="sipStart" min="1" max="240" step="1" value="1">
+              </div>
+              <div class="mf-result" id="mfResult" style="display:none">
+                <div class="mf-result-row"><span>Monthly SIP</span><span id="mrSip">—</span></div>
+                <div class="mf-result-row"><span>CAGR</span><span id="mrCagr">—</span></div>
+                <div class="mf-result-row"><span>Fund at maturity</span><span id="mrFund">—</span></div>
+                <div class="mf-result-row"><span>Total invested</span><span id="mrInvested">—</span></div>
+                <div class="mf-result-row"><span>Gains</span><span id="mrGains">—</span></div>
+              </div>
+              <div class="mf-payoff-banner" id="mfPayoff" style="display:none">
+                <div class="payoff-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:-0.14em;display:inline-block;flex:none"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg> Loan effectively paid off in</div>
+                <div class="payoff-val" id="payoffVal">—</div>
+                <div class="payoff-sub" id="payoffSub">SIP fund covers outstanding balance</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SAVINGS + SIP BARS -->
+        <div class="savings-bar" id="savingsBar">
+          <h4>Prepayment Impact</h4>
+          <div class="srow"><span>Interest saved</span><span id="sSaved">—</span></div>
+          <div class="srow"><span>Prepayment charges</span><span id="sCharge">—</span></div>
+          <div class="srow"><span>Net savings</span><span id="sNet" style="font-weight:600">—</span></div>
+          <div class="srow"><span>New tenure / months saved</span><span id="sTenure">—</span></div>
+        </div>
+
+        <div class="sip-bar" id="sipBar">
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 2 5-6"/><path d="M19 11V7h-4"/></svg> Mutual Fund SIP Analysis</h4>
+          <div class="sip-row"><span>Monthly SIP</span><span id="sipRowAmt">—</span></div>
+          <div class="sip-row"><span>Expected CAGR</span><span id="sipRowCagr">—</span></div>
+          <div class="sip-row"><span>Fund value at loan maturity</span><span id="sipRowFundMat">—</span></div>
+          <div class="sip-row"><span>Loan clears when fund value ≥ outstanding</span><span id="sipRowPayoff">—</span></div>
+          <div class="sip-row"><span>Months saved vs. full tenure</span><span id="sipRowSaved">—</span></div>
+        </div>
+      </div>
+
+      <!-- CHARTS -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-title">Outstanding Balance vs SIP Fund Value</div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-sq" style="background:#4a6fa5"></span>Loan balance</span>
+            <span class="legend-item"><span class="legend-sq" style="background:#7c5cbf"></span>SIP fund value</span>
+            <span class="legend-item"><span class="legend-sq" style="background:#4a9e6e;opacity:.7"></span>Net principal (bal − fund)</span>
+            <span class="legend-item"><span class="legend-sq" style="background:#bbb"></span>No prepayment</span>
+          </div>
+          <div style="position:relative;height:140px"><canvas id="lineC"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Yearly Principal vs Interest</div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-sq" style="background:#4a6fa5"></span>Principal</span>
+            <span class="legend-item"><span class="legend-sq" style="background:#c0392b"></span>Interest</span>
+          </div>
+          <div style="position:relative;height:140px"><canvas id="barC"></canvas></div>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-card">
+        <div class="table-header">
+          <div style="font-size:12px;font-weight:600">Amortization Schedule</div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:10px;color:var(--text3)" id="scheduleInfo">Monthly breakdown</span>
+            <button onclick="toggleAllYears()" id="expandAllBtn" style="font-size:10px;color:var(--blue);background:none;border:1px solid var(--border);border-radius:6px;padding:2px 8px;cursor:pointer;font-family:inherit">Expand all</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Year / Mo.</th><th>EMI</th><th>Principal</th><th>Interest</th><th>Prepayment</th><th>Balance</th><th>SIP Fund</th><th>Net Principal</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-side">
+
+      <!-- DONUT SPLIT -->
+      <div class="donut-card">
+        <div class="card-title">Payment Split</div>
+        <div class="card-sub" style="font-size:10px;color:var(--text3);margin-top:2px">How your money is distributed</div>
+        <div class="donut-wrap">
+          <canvas id="pieC"></canvas>
+          <div class="donut-center">
+            <div class="donut-label">Total</div>
+            <div class="donut-val" id="donutVal">—</div>
+          </div>
+        </div>
+        <div class="split-legend">
+          <div>
+            <div class="sl-item"><span class="sl-left"><span class="sl-dot" style="background:#b5b4e8"></span>Principal</span><span class="sl-pct" id="plPrin">—</span></div>
+            <div class="sl-bar-wrap"><div class="sl-bar" id="plPrinBar" style="background:#b5b4e8"></div></div>
+          </div>
+          <div>
+            <div class="sl-item"><span class="sl-left"><span class="sl-dot" style="background:#f5c842"></span>Interest</span><span class="sl-pct" id="plInt">—</span></div>
+            <div class="sl-bar-wrap"><div class="sl-bar" id="plIntBar" style="background:#f5c842"></div></div>
+          </div>
+          <div id="plPrepaidWrap" style="display:none">
+            <div class="sl-item"><span class="sl-left"><span class="sl-dot" style="background:#c8d9a0"></span>Prepaid</span><span class="sl-pct" id="plPrepaid">—</span></div>
+            <div class="sl-bar-wrap"><div class="sl-bar" id="plPrepaidBar" style="background:#c8d9a0"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMI STRESS RATIO (replaces Key Metrics) -->
+      <div class="ai-card" id="stressRatioCard" style="border-top:3px solid var(--red)">
+        <div class="ai-header">
+          <span class="ai-dot" style="background:var(--red)"></span>
+          <span class="ai-title" style="color:var(--red)">EMI Stress Ratio</span>
+          <span class="ai-badge" style="background:#fff0f0;color:var(--red)">Income Analysis</span>
+        </div>
+        <!-- Compact key metrics row inside stress card -->
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <div class="metric-box" style="flex:1"><div class="metric-lbl">Monthly EMI</div><div class="metric-num blue" id="mEmi" style="font-size:13px">—</div></div>
+          <div class="metric-box" style="flex:1"><div class="metric-lbl">Total Interest</div><div class="metric-num red" id="mInt" style="font-size:13px">—</div></div>
+          <div class="metric-box" style="flex:1"><div class="metric-lbl">SIP Fund Value</div><div class="metric-num mf" id="mSip" style="font-size:13px">—</div></div>
+        </div>
+        <div style="font-size:10px;color:var(--text3);margin-bottom:12px;line-height:1.5">Enter your monthly income to see how much of it goes toward EMI. Ideally EMI should be under 40% of income (FOIR guideline).</div>
+        <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+          <div style="flex:1;min-width:160px">
+            <div style="font-size:10px;font-weight:500;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Monthly Income</div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+              <span style="font-size:12px;color:var(--text2)">₹</span>
+              <input class="num-input" type="number" id="stressIncomeInput" placeholder="50000" min="1000" max="10000000" style="width:120px;font-size:13px;padding:6px 10px" oninput="updateStressRatio()">
+            </div>
+            <input type="range" id="stressIncomeSlider" min="10000" max="500000" step="1000" value="50000" oninput="syncStressSlider()" style="width:100%">
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text3);margin-top:3px"><span>₹10K</span><span>₹5L</span></div>
+          </div>
+          <div style="flex:1;min-width:160px">
+            <div style="font-size:10px;font-weight:500;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Stress Score</div>
+            <div style="background:var(--bg);border-radius:12px;padding:12px 14px;border:1px solid var(--border)">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span style="font-size:11px;color:var(--text2)">EMI / Income</span>
+                <span id="stressPercText" style="font-size:15px;font-weight:700;font-family:'Space Grotesk',sans-serif;color:var(--red)">—</span>
+              </div>
+              <div style="background:#e8e6df;border-radius:4px;height:8px;overflow:hidden;margin-bottom:6px">
+                <div id="stressBar" style="height:100%;width:0%;background:var(--green);border-radius:4px;transition:width .4s,background .4s"></div>
+              </div>
+              <div id="stressLabel" style="font-size:10px;color:var(--text3);text-align:center">Enter income above</div>
+            </div>
+            <div style="display:flex;gap:6px;margin-top:6px;font-size:9px">
+              <span style="color:var(--green)">● &lt;30% Safe</span>
+              <span style="color:#e67e22">● 30–40% Caution</span>
+              <span style="color:var(--red)">● &gt;40% High</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+<!-- end page-loan, all new pages also inside .main -->
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: EMI AFFORDABILITY
+══════════════════════════════════════════════════════ -->
+<div class="content" id="page-afford" style="display:none">
+  <!-- MOBILE OTHER TOOLS CARD -->
+  <div class="mobile-tools-card">
+    <div class="mobile-tools-title">Try Our Other Tools</div>
+    <div class="mobile-tools-grid">
+      <button class="mobile-tool-btn" onclick="navTool('loan')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h1M12 11h1M16 11v4.5M8 15h1M12 15h1"/></svg></span>
+        <span class="mtb-label">Loan Calculator</span>
+      </button>
+      <button class="mobile-tool-btn active-tool" onclick="navTool('afford')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><path d="M4 7h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6.5A1.5 1.5 0 0 1 4.5 5H16"/><circle cx="16.5" cy="13" r="1.2"/></svg></span>
+        <span class="mtb-label">EMI Affordability</span>
+      </button>
+      <button class="mobile-tool-btn" onclick="navTool('buyvrent')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></span>
+        <span class="mtb-label">Buy vs Rent</span>
+      </button>
+      <button class="mobile-tool-btn" onclick="navTool('invest')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></span>
+        <span class="mtb-label">Investment Analysis</span>
+      </button>
+    </div>
+  </div>
+  <div class="page-foot"><p style="margin:0;font-family:'DM Sans',sans-serif;font-size:9.5px;line-height:1.5;color:var(--text3);text-align:center;letter-spacing:0.01em;">BrickOne is an early beta project. We work hard to provide accurate results and keep improving them, but we do not guarantee that any data, calculation, or projection shown is accurate, complete, or current. All figures are for general informational purposes only and are not financial, investment, tax, or legal advice. Individual results will vary, so please verify independently and consult a qualified professional before making any financial decision. BrickOne accepts no liability for decisions made based on this tool.</p></div>
+  <div class="col-main">
+    <div class="stat-cards">
+      <div class="stat-card green"><div class="stat-lbl">Max Loan Eligible</div><div class="stat-val" id="af_loan">—</div><div class="stat-sub">Based on income & obligations</div></div>
+      <div class="stat-card yellow"><div class="stat-lbl">Max Affordable EMI</div><div class="stat-val" id="af_emi">—</div><div class="stat-sub">~40% of net monthly income</div></div>
+      <div class="stat-card neutral"><div class="stat-lbl">Monthly Surplus</div><div class="stat-val" id="af_surplus">—</div><div class="stat-sub">After EMI + obligations</div></div>
+    </div>
+
+    <div class="calc-card">
+      <div class="card-header"><div><div class="card-title">EMI Affordability Calculator</div><div class="card-sub">Find out how much home loan you can safely take based on your income</div></div></div>
+      <div class="slider-grid">
+        <div class="param-col">
+          <div class="col-section-title">Your Income</div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Monthly Gross Income</span><div class="sl-val-wrap"><input class="num-input" id="af_income_num" value="100000" style="width:80px"></div></div><input type="range" id="af_income" min="20000" max="1000000" step="5000" value="100000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Monthly Take-home (net)</span><div class="sl-val-wrap"><input class="num-input" id="af_net_num" value="75000" style="width:80px"></div></div><input type="range" id="af_net" min="15000" max="800000" step="5000" value="75000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Other EMIs / obligations</span><div class="sl-val-wrap"><input class="num-input" id="af_emi_other_num" value="5000" style="width:80px"></div></div><input type="range" id="af_emi_other" min="0" max="200000" step="1000" value="5000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Monthly Expenses <span style="color:var(--red);font-size:9px">(excl. rent &amp; EMI)</span></span><div class="sl-val-wrap"><input class="num-input" id="af_exp_num" value="25000" style="width:80px"></div></div><input type="range" id="af_exp" min="0" max="500000" step="1000" value="25000"></div>
+          <div style="font-size:9px;color:#7a5800;margin-top:-8px;margin-bottom:8px;line-height:1.5;padding:5px 8px;background:#fff8e1;border-radius:6px;border-left:2px solid #e6a817"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg> Exclude rent — you're buying. Include groceries, bills, school fees, lifestyle etc.</div>
+        </div>
+        <div class="param-col">
+          <div class="col-section-title">Loan Parameters</div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Interest Rate (%)</span><div class="sl-val-wrap"><input class="num-input" id="af_rate_num" value="8.5" style="width:55px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="af_rate" min="5" max="20" step="0.1" value="8.5"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Tenure (years)</span><div class="sl-val-wrap"><input class="num-input" id="af_tenure_num" value="20" style="width:48px"><span style="font-size:11px;color:var(--text2)">yrs</span></div></div><input type="range" id="af_tenure" min="1" max="30" step="1" value="20"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">EMI-to-income ratio (%)</span><div class="sl-val-wrap"><input class="num-input" id="af_ratio_num" value="40" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="af_ratio" min="20" max="60" step="1" value="40"></div>
+          <div style="font-size:9px;color:var(--text3);margin-top:-8px;line-height:1.5">RBI FOIR guideline: total EMIs should not exceed 40–50% of gross income.</div>
+        </div>
+        <div class="param-col">
+          <div class="col-section-title" style="color:var(--green)">Affordability Breakdown</div>
+          <div class="metric-box" style="margin-bottom:8px"><div class="metric-lbl">Max EMI capacity</div><div class="metric-num blue" id="af_maxemi_box">—</div></div>
+          <div class="metric-box" style="margin-bottom:8px"><div class="metric-lbl">Available after other EMIs</div><div class="metric-num" id="af_avail_box">—</div></div>
+          <div class="metric-box" style="margin-bottom:8px"><div class="metric-lbl">Surplus after all expenses</div><div class="metric-num" id="af_surplus_box">—</div></div>
+          <div id="af_warn" style="display:none;background:#fdecea;border-left:3px solid var(--red);padding:8px 10px;border-radius:0 8px 8px 0;font-size:10px;color:var(--red);margin-top:4px;line-height:1.5"></div>
+          <!-- Down payment savings estimator -->
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+            <div style="font-size:10px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">⏱ Down Payment Estimator</div>
+            <div class="sl-row"><div class="sl-top"><span class="sl-name">Target Property Price</span><div class="sl-val-wrap"><input class="num-input" id="af_propPrice_num" value="8000000" style="width:80px"></div></div><input type="range" id="af_propPrice" min="1000000" max="50000000" step="100000" value="8000000"></div>
+            <div class="sl-row"><div class="sl-top"><span class="sl-name">Down Payment (%)</span><div class="sl-val-wrap"><input class="num-input" id="af_dpPct_num" value="20" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="af_dpPct" min="5" max="60" step="1" value="20"></div>
+            <div class="sl-row"><div class="sl-top"><span class="sl-name">Monthly Savings for DP</span><div class="sl-val-wrap"><input class="num-input" id="af_dpSave_num" value="20000" style="width:72px"></div></div><input type="range" id="af_dpSave" min="1000" max="200000" step="1000" value="20000"></div>
+            <div style="background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:4px">
+              <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px"><span style="color:var(--text2)">Down payment needed</span><span id="af_dpAmt" style="font-weight:600;color:var(--blue)">—</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px"><span style="color:var(--text2)">Time to save</span><span id="af_dpTime" style="font-weight:600;color:var(--green)">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts-row" style="grid-template-columns:1fr">
+      <div class="chart-card">
+        <div class="chart-title">Affordable Loan vs Interest Rate</div>
+        <div style="position:relative;height:160px"><canvas id="af_lineC"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-side">
+    <div class="donut-card">
+      <div class="card-title">Monthly Budget Split</div>
+      <div class="donut-wrap"><canvas id="af_donutC"></canvas><div class="donut-center"><div class="donut-label">Take-home</div><div class="donut-val" id="af_donut_val">—</div></div></div>
+      <div class="split-legend" id="af_split_legend"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: BUY vs RENT
+══════════════════════════════════════════════════════ -->
+<div class="content" id="page-buyvrent" style="display:none">
+  <!-- MOBILE OTHER TOOLS CARD -->
+  <div class="mobile-tools-card">
+    <div class="mobile-tools-title">Try Our Other Tools</div>
+    <div class="mobile-tools-grid">
+      <button class="mobile-tool-btn" onclick="navTool('loan')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h1M12 11h1M16 11v4.5M8 15h1M12 15h1"/></svg></span>
+        <span class="mtb-label">Loan Calculator</span>
+      </button>
+      <button class="mobile-tool-btn" onclick="navTool('afford')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><path d="M4 7h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6.5A1.5 1.5 0 0 1 4.5 5H16"/><circle cx="16.5" cy="13" r="1.2"/></svg></span>
+        <span class="mtb-label">EMI Affordability</span>
+      </button>
+      <button class="mobile-tool-btn active-tool" onclick="navTool('buyvrent')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></span>
+        <span class="mtb-label">Buy vs Rent</span>
+      </button>
+      <button class="mobile-tool-btn" onclick="navTool('invest')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></span>
+        <span class="mtb-label">Investment Analysis</span>
+      </button>
+    </div>
+  </div>
+  <div class="page-foot"><p style="margin:0;font-family:'DM Sans',sans-serif;font-size:9.5px;line-height:1.5;color:var(--text3);text-align:center;letter-spacing:0.01em;">BrickOne is an early beta project. We work hard to provide accurate results and keep improving them, but we do not guarantee that any data, calculation, or projection shown is accurate, complete, or current. All figures are for general informational purposes only and are not financial, investment, tax, or legal advice. Individual results will vary, so please verify independently and consult a qualified professional before making any financial decision. BrickOne accepts no liability for decisions made based on this tool.</p></div>
+  <div class="col-main">
+    <div class="stat-cards">
+      <div class="stat-card green"><div class="stat-lbl">Buy: Total 10-yr Cost</div><div class="stat-val" id="bvr_buy_cost">—</div><div class="stat-sub" id="bvr_buy_sub">EMI + charges + maintenance</div></div>
+      <div class="stat-card yellow"><div class="stat-lbl">Rent: Total 10-yr Cost</div><div class="stat-val" id="bvr_rent_cost">—</div><div class="stat-sub">Rent + charges + lost investment</div></div>
+      <div class="stat-card neutral"><div class="stat-lbl">Verdict</div><div class="stat-val" id="bvr_verdict" style="font-size:14px">—</div><div class="stat-sub" id="bvr_verdict_sub">—</div></div>
+    </div>
+
+    <div class="calc-card">
+      <div class="card-header"><div><div class="card-title">Buy vs Rent Analysis</div><div class="card-sub">Compare total cost of ownership vs renting over your horizon</div></div><div><div class="card-tag" id="bvr_horizon_tag">10 year horizon</div></div></div>
+      <div class="slider-grid">
+        <!-- BUY -->
+        <div class="param-col">
+          <div class="col-section-title" style="color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:-0.14em;display:inline-block;flex:none"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg> Buying</div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Property Price</span><div class="sl-val-wrap"><input class="num-input" id="bvr_price_num" value="8000000" style="width:80px"></div></div><input type="range" id="bvr_price" min="1000000" max="50000000" step="100000" value="8000000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Down Payment (%)</span><div class="sl-val-wrap"><input class="num-input" id="bvr_dp_num" value="20" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="bvr_dp" min="5" max="60" step="1" value="20"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Loan Interest Rate (%)</span><div class="sl-val-wrap"><input class="num-input" id="bvr_rate_num" value="8.5" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="bvr_rate" min="5" max="20" step="0.1" value="8.5"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Loan Tenure (years)</span><div class="sl-val-wrap"><input class="num-input" id="bvr_tenure_num" value="20" style="width:48px"><span style="font-size:11px;color:var(--text2)">yrs</span></div></div><input type="range" id="bvr_tenure" min="5" max="30" step="1" value="20"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Registration + Stamp Duty (%)</span><div class="sl-val-wrap"><input class="num-input" id="bvr_reg_num" value="7" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="bvr_reg" min="1" max="15" step="0.5" value="7"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Monthly Society Maintenance</span><div class="sl-val-wrap"><input class="num-input" id="bvr_maint_num" value="5000" style="width:72px"></div></div><input type="range" id="bvr_maint" min="0" max="50000" step="500" value="5000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Maint. Increase (%/yr)</span><div class="sl-val-wrap"><input class="num-input" id="bvr_maintinc_num" value="5" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="bvr_maintinc" min="0" max="15" step="0.5" value="5"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Property Appreciation (%/yr)</span><div class="sl-val-wrap"><input class="num-input" id="bvr_apprec_num" value="6" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="bvr_apprec" min="0" max="20" step="0.5" value="6"></div>
+        </div>
+        <!-- RENT -->
+        <div class="param-col">
+          <div class="col-section-title" style="color:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:-0.14em;display:inline-block;flex:none"><circle cx="8" cy="8" r="4"/><path d="M11 11l8 8M16 16l2-2M18 18l2-2"/></svg> Renting</div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Monthly Rent</span><div class="sl-val-wrap"><input class="num-input" id="bvr_rent_num" value="25000" style="width:72px"></div></div><input type="range" id="bvr_rent" min="5000" max="300000" step="1000" value="25000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Annual Rent Increase (%)</span><div class="sl-val-wrap"><input class="num-input" id="bvr_rentinc_num" value="8" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="bvr_rentinc" min="0" max="20" step="0.5" value="8"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Annual Maintenance (renter)</span><div class="sl-val-wrap"><input class="num-input" id="bvr_rmaint_num" value="10000" style="width:72px"></div></div><input type="range" id="bvr_rmaint" min="0" max="100000" step="1000" value="10000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Annual Maint. Increase (%)</span><div class="sl-val-wrap"><input class="num-input" id="bvr_rmaintinc_num" value="5" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="bvr_rmaintinc" min="0" max="15" step="0.5" value="5"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Other Monthly (parking etc.)</span><div class="sl-val-wrap"><input class="num-input" id="bvr_rother_num" value="2000" style="width:72px"></div></div><input type="range" id="bvr_rother" min="0" max="20000" step="500" value="2000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Alternate Investment CAGR (%)</span><div class="sl-val-wrap"><input class="num-input" id="bvr_altcagr_num" value="12" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="bvr_altcagr" min="4" max="25" step="0.5" value="12"></div>
+          <div style="font-size:9px;color:var(--text3);line-height:1.5;margin-top:-4px">If you had invested the down payment + EMI difference in mutual funds at this CAGR.</div>
+        </div>
+        <!-- HORIZON -->
+        <div class="param-col">
+          <div class="col-section-title">Analysis Horizon</div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Years to compare</span><div class="sl-val-wrap"><input class="num-input" id="bvr_horizon_num" value="10" style="width:48px"><span style="font-size:11px;color:var(--text2)">yrs</span></div></div><input type="range" id="bvr_horizon" min="1" max="30" step="1" value="10"></div>
+          <div style="background:var(--card);border-radius:10px;padding:12px;border:1px solid var(--border);margin-top:4px">
+            <div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Buy snapshot</div>
+            <div class="mf-result-row" style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:5px"><span>Monthly EMI</span><span id="bvr_emi_box" style="font-weight:600">—</span></div>
+            <div class="mf-result-row" style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:5px"><span>One-time charges</span><span id="bvr_onetime_box" style="font-weight:600">—</span></div>
+            <div class="mf-result-row" style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-bottom:5px"><span>Property value (end)</span><span id="bvr_propval_box" style="font-weight:600;color:var(--green)">—</span></div>
+            <div class="mf-result-row" style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2)"><span>Rent alt. invest (end)</span><span id="bvr_altval_box" style="font-weight:600;color:var(--mf)">—</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card" style="margin-top:0">
+      <div class="chart-title">Cumulative Cost: Buy vs Rent over time</div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-sq" style="background:#4a6fa5"></span>Buy net cost (after property value)</span>
+        <span class="legend-item"><span class="legend-sq" style="background:#c0392b"></span>Rent total cost</span>
+        <span class="legend-item"><span class="legend-sq" style="background:#7c5cbf"></span>Alternate investment value (if rented)</span>
+      </div>
+      <div style="position:relative;height:200px"><canvas id="bvr_lineC"></canvas></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: INVESTMENT ANALYSIS
+══════════════════════════════════════════════════════ -->
+<div class="content" id="page-invest" style="display:none">
+  <!-- MOBILE OTHER TOOLS CARD -->
+  <div class="mobile-tools-card">
+    <div class="mobile-tools-title">Try Our Other Tools</div>
+    <div class="mobile-tools-grid">
+      <button class="mobile-tool-btn" onclick="navTool('loan')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h1M12 11h1M16 11v4.5M8 15h1M12 15h1"/></svg></span>
+        <span class="mtb-label">Loan Calculator</span>
+      </button>
+      <button class="mobile-tool-btn" onclick="navTool('afford')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><path d="M4 7h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6.5A1.5 1.5 0 0 1 4.5 5H16"/><circle cx="16.5" cy="13" r="1.2"/></svg></span>
+        <span class="mtb-label">EMI Affordability</span>
+      </button>
+      <button class="mobile-tool-btn" onclick="navTool('buyvrent')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></span>
+        <span class="mtb-label">Buy vs Rent</span>
+      </button>
+      <button class="mobile-tool-btn active-tool" onclick="navTool('invest')">
+        <span class="mtb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></span>
+        <span class="mtb-label">Investment Analysis</span>
+      </button>
+    </div>
+  </div>
+  <div class="page-foot"><p style="margin:0;font-family:'DM Sans',sans-serif;font-size:9.5px;line-height:1.5;color:var(--text3);text-align:center;letter-spacing:0.01em;">BrickOne is an early beta project. We work hard to provide accurate results and keep improving them, but we do not guarantee that any data, calculation, or projection shown is accurate, complete, or current. All figures are for general informational purposes only and are not financial, investment, tax, or legal advice. Individual results will vary, so please verify independently and consult a qualified professional before making any financial decision. BrickOne accepts no liability for decisions made based on this tool.</p></div>
+  <div class="col-main">
+    <div class="stat-cards" style="grid-template-columns:repeat(6,1fr)">
+      <div class="stat-card green"><div class="stat-lbl">Break-even Year</div><div class="stat-val" id="inv_breakeven">—</div><div class="stat-sub">Rental yield covers costs</div></div>
+      <div class="stat-card yellow"><div class="stat-lbl">Gross Rental Yield</div><div class="stat-val" id="inv_yield">—</div><div class="stat-sub">Annual rent ÷ price</div></div>
+      <div class="stat-card neutral"><div class="stat-lbl">Net Rental Yield</div><div class="stat-val" id="inv_net_yield" style="color:var(--green)">—</div><div class="stat-sub">After maint, tax, vacancy</div></div>
+      <div class="stat-card neutral" style="background:linear-gradient(135deg,#e8f4ec,#f0faf2)"><div class="stat-lbl">Property IRR</div><div class="stat-val" id="inv_irr" style="color:var(--green)">—</div><div class="stat-sub">True annualised return</div></div>
+      <div class="stat-card neutral"><div class="stat-lbl">Alt. Investment Value</div><div class="stat-val" id="inv_alt_val">—</div><div class="stat-sub" id="inv_alt_sub">Down payment + delta as SIP</div></div>
+      <div class="stat-card neutral" style="background:linear-gradient(135deg,#ede9f8,#f3f0fc)"><div class="stat-lbl">Property Value</div><div class="stat-val" id="inv_prop_val" style="color:var(--mf)">—</div><div class="stat-sub">After appreciation</div></div>
+    </div>
+
+    <div class="calc-card">
+      <div class="card-header"><div><div class="card-title">Real Estate Investment Analysis</div><div class="card-sub">Compare property investment against alternate deployment of capital</div></div></div>
+      <div class="slider-grid">
+        <!-- PROPERTY -->
+        <div class="param-col">
+          <div class="col-section-title">Property Details</div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Property Price</span><div class="sl-val-wrap"><input class="num-input" id="inv_price_num" value="8000000" style="width:80px"></div></div><input type="range" id="inv_price" min="500000" max="100000000" step="100000" value="8000000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Property Appreciation (%/yr)</span><div class="sl-val-wrap"><input class="num-input" id="inv_apprec_num" value="6" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="inv_apprec" min="0" max="20" step="0.5" value="6"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Reg. + Stamp Duty + Loan Charges</span><div class="sl-val-wrap"><input class="num-input" id="inv_charges_num" value="700000" style="width:80px"></div></div><input type="range" id="inv_charges" min="0" max="5000000" step="10000" value="700000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Broker / Agent Fee</span><div class="sl-val-wrap"><input class="num-input" id="inv_broker_num" value="100000" style="width:80px"></div></div><input type="range" id="inv_broker" min="0" max="2000000" step="10000" value="100000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Annual Property Tax</span><div class="sl-val-wrap"><input class="num-input" id="inv_ptax_num" value="15000" style="width:72px"></div></div><input type="range" id="inv_ptax" min="0" max="200000" step="1000" value="15000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Analysis Period (years)</span><div class="sl-val-wrap"><input class="num-input" id="inv_horizon_num" value="15" style="width:48px"><span style="font-size:11px;color:var(--text2)">yrs</span></div></div><input type="range" id="inv_horizon" min="1" max="30" step="1" value="15"></div>
+        </div>
+        <!-- RENTAL + EXPENSES -->
+        <div class="param-col">
+          <div class="col-section-title">Rental & Expenses</div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Monthly Rental Income</span><div class="sl-val-wrap"><input class="num-input" id="inv_rent_num" value="25000" style="width:72px"></div></div><input type="range" id="inv_rent" min="1000" max="300000" step="1000" value="25000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Annual Rental Appreciation (%)</span><div class="sl-val-wrap"><input class="num-input" id="inv_rentinc_num" value="6" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="inv_rentinc" min="0" max="20" step="0.5" value="6"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Annual Maintenance Expense</span><div class="sl-val-wrap"><input class="num-input" id="inv_maint_num" value="50000" style="width:72px"></div></div><input type="range" id="inv_maint" min="0" max="500000" step="5000" value="50000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Maint. Expense Increase (%/yr)</span><div class="sl-val-wrap"><input class="num-input" id="inv_maintinc_num" value="5" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="inv_maintinc" min="0" max="15" step="0.5" value="5"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Vacancy Rate (%/yr)</span><div class="sl-val-wrap"><input class="num-input" id="inv_vacancy_num" value="8" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="inv_vacancy" min="0" max="30" step="1" value="8"></div>
+          <div style="font-size:9px;color:var(--text3);line-height:1.5">Vacancy = months the property is empty per year.</div>
+        </div>
+        <!-- LOAN + ALTERNATE -->
+        <div class="param-col">
+          <div class="col-section-title">Loan & Alternate Return</div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Loan Amount</span><div class="sl-val-wrap"><input class="num-input" id="inv_loan_num" value="6000000" style="width:80px"></div></div><input type="range" id="inv_loan" min="0" max="80000000" step="100000" value="6000000"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Loan Interest Rate (%)</span><div class="sl-val-wrap"><input class="num-input" id="inv_lrate_num" value="8.5" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="inv_lrate" min="5" max="20" step="0.1" value="8.5"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Loan Tenure (years)</span><div class="sl-val-wrap"><input class="num-input" id="inv_ltenure_num" value="20" style="width:48px"><span style="font-size:11px;color:var(--text2)">yrs</span></div></div><input type="range" id="inv_ltenure" min="1" max="30" step="1" value="20"></div>
+          <div class="sl-row"><div class="sl-top"><span class="sl-name">Alternate Investment CAGR (%)</span><div class="sl-val-wrap"><input class="num-input" id="inv_altcagr_num" value="12" style="width:48px"><span style="font-size:11px;color:var(--text2)">%</span></div></div><input type="range" id="inv_altcagr" min="4" max="25" step="0.5" value="12"></div>
+          <div style="font-size:9px;color:var(--text3);line-height:1.5" id="inv_altcagr_note">Alt investment logic: if <b>Rent &gt; EMI</b>, surplus flows as monthly SIP at this CAGR. If <b>EMI &gt; Rent</b>, shortfall is added as monthly SIP into the alternate portfolio.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="chart-card">
+        <div class="chart-title">Capital Growth: Property vs Alternate Investment</div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-sq" style="background:#4a6fa5"></span>Property net value</span>
+          <span class="legend-item"><span class="legend-sq" style="background:#7c5cbf"></span>Alternate investment</span>
+          <span class="legend-item"><span class="legend-sq" style="background:#4a9e6e"></span>Cumulative rental income</span>
+        </div>
+        <div style="position:relative;height:170px"><canvas id="inv_growthC"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Annual Cash Flow: Rental Income vs Loan EMI + Costs</div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-sq" style="background:#4a9e6e"></span>Net rental income</span>
+          <span class="legend-item"><span class="legend-sq" style="background:#c0392b"></span>EMI outflow</span>
+          <span class="legend-item"><span class="legend-sq" style="background:#f5c842"></span>Maintenance cost</span>
+        </div>
+        <div style="position:relative;height:170px"><canvas id="inv_cashflowC"></canvas></div>
+      </div>
+    </div>
+
+    <!-- BREAK-EVEN TABLE -->
+    <div class="table-card">
+      <div class="table-header"><div style="font-size:12px;font-weight:600">Year-by-Year Investment Summary</div><div class="card-tag" id="inv_tableInfo">—</div></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Yr</th><th>Rental Income</th><th>EMI Paid</th><th>Maint.</th><th>Net Cash Flow</th><th>Cumul. Rental</th><th>Property Value</th><th>Alt. Invest.</th><th>Ahead?</th></tr></thead>
+          <tbody id="inv_tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-side">
+    <div class="donut-card">
+      <div class="card-title">Total Capital Deployed</div>
+      <div class="donut-wrap"><canvas id="inv_donutC"></canvas><div class="donut-center"><div class="donut-label">Total</div><div class="donut-val" id="inv_donut_val">—</div></div></div>
+      <div class="split-legend" id="inv_split"></div>
+    </div>
+  </div>
+</div><!-- end page-invest -->
+</div><!-- end .main -->
+
+<div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+
+<!-- ═══════════════════════════════
+     JS — strict load order:
+     1. globals         (vars, fmt)
+     2. calculator-loan (sliders, bindPair, setP/setMF, calc)
+     3. stress          (EMI stress ratio)
+     4. calculator-afford
+     5. calculator-bvr
+     6. calculator-invest
+     7. navigation      (showPage, navTool, sidebar)
+     8. auth            (Supabase, login/signup, session analytics)
+     9. state           (guest mode, nudge, persistence, mobile chart fixes)
+    10. deeplink        (hash routing — must be last so showPage is defined)
+═══════════════════════════════ -->
+<script src="js/app-globals.js"></script>
+<script src="js/app-calculator-loan.js"></script>
+<script src="js/app-stress.js"></script>
+<script src="js/app-calculator-afford.js"></script>
+<script src="js/app-calculator-bvr.js"></script>
+<script src="js/app-calculator-invest.js"></script>
+<script src="js/app-navigation.js"></script>
+<script src="js/app-auth.js"></script>
+<script src="js/app-state.js"></script>
+<script src="js/app-deeplink.js"></script>
+</body>
+</html>

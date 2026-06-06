@@ -1,0 +1,18 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sidebar:#1c1c1e;
+  --bg:#f4f6f9;
+  --card:#ffffff;
+  --text:#1a1a1a;
+  --text2:#666;
+  --text3:#999;
+  --border:#e2e6ed;
+  --green-card:#d4eddf;
+  --yellow-card:#ddeeff;
+  --blue:#4a6fa5;
+  --red:#c0392b;
+  --green:#4a9e6e;
+  --mf:#7c5cbf;
+  --shadow:0 2px 12px rgba(0,0,0,0.06);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:13px;height:100vh;overflow:hidden;display:flex}

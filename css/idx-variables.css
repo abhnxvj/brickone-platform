@@ -1,0 +1,22 @@
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray: #6F6F6F;
+    --light-bg: #eef3f6;
+    --accent: #56C9D8;
+    --accent-light: #A8ECF1;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--light-bg);
+    color: var(--black);
+    overflow-x: clip;
+  }
+

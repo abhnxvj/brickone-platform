@@ -1,0 +1,5 @@
+#story-section { position: relative; }
+.story-step { pointer-events: none; }
+.story-step.active { pointer-events: auto; }
+.story-step.active .chat-msg { opacity: 1 !important; transform: translateX(0) !important; }
+.story-dot.active { background: rgba(86,201,216,0.9) !important; transform: scale(1.5); }

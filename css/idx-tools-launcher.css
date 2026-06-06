@@ -1,0 +1,49 @@
+  .tl{position:relative;z-index:2;margin-top:-3rem;border-radius:38px 38px 0 0;
+    box-shadow:0 -40px 90px rgba(0,0,0,.6), 0 -6px 40px rgba(86,201,216,.1),
+      inset 0 1px 0 rgba(143,230,238,.28);
+    background:linear-gradient(180deg,#000000 0%,#000000 24%);
+    padding:5.5rem 2rem 5rem;overflow:hidden;}
+  .tl-handle{position:absolute;top:17px;left:50%;transform:translateX(-50%);
+    width:52px;height:5px;border-radius:999px;z-index:4;
+    background:linear-gradient(90deg,rgba(86,201,216,.25),rgba(143,230,238,.7),rgba(86,201,216,.25));
+    box-shadow:0 0 16px rgba(86,201,216,.55);}
+  .tl::before{content:'';position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background-image:linear-gradient(rgba(86,201,216,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(86,201,216,.05) 1px,transparent 1px);
+    background-size:60px 60px;
+    -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 10%,transparent 80%);
+            mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 10%,transparent 80%);}
+  .tl::after{content:'';position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(86,201,216,.16),transparent 58%);}
+  .tl-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2;text-align:center;}
+  .tl-eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.72rem;font-weight:600;text-transform:uppercase;
+    letter-spacing:.16em;color:#8fe6ee;background:rgba(86,201,216,.08);border:1px solid rgba(86,201,216,.28);
+    border-radius:999px;padding:.45rem 1.05rem;backdrop-filter:blur(6px);}
+  .tl-eyebrow .badge-dot{width:7px;height:7px;background:#56C9D8;border-radius:50%;box-shadow:0 0 10px #56C9D8;animation:pulse-dot 2s ease-in-out infinite;}
+  .tl-head{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;
+    letter-spacing:-.03em;color:#f4fbfc;margin:1.3rem auto 0;max-width:20ch;}
+  .tl-head em{font-style:italic;background:linear-gradient(100deg,#56C9D8,#8fe6ee 45%,#7C9CF5);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .tl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:3rem;text-align:left;}
+  .tl-card{position:relative;display:flex;flex-direction:column;gap:.85rem;min-height:230px;padding:1.7rem 1.45rem;border-radius:18px;
+    background:linear-gradient(160deg,rgba(86,201,216,.07),rgba(10,28,40,.45));
+    border:1px solid rgba(86,201,216,.18);text-decoration:none;overflow:hidden;backdrop-filter:blur(8px);
+    transition:transform .5s var(--ease-spring),box-shadow .4s ease,border-color .4s ease,opacity .55s ease;
+    opacity:0;transform:translateY(28px);}
+  .tl-card.reveal{opacity:1;transform:translateY(0);}
+  .tl-card:hover{transform:translateY(-7px);border-color:rgba(86,201,216,.55);box-shadow:0 20px 55px rgba(86,201,216,.22);}
+  .tl-card::after{content:'';position:absolute;left:0;right:0;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(143,230,238,.85),transparent);transform:translateX(-110%);transition:transform .7s ease;}
+  .tl-card:hover::after{transform:translateX(110%);}
+  .tl-ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#8fe6ee;
+    background:rgba(86,201,216,.12);border:1px solid rgba(86,201,216,.3);transition:transform .4s var(--ease-spring),background .3s;}
+  .tl-card:hover .tl-ico{transform:scale(1.08) rotate(-4deg);background:rgba(86,201,216,.2);}
+  .tl-ico svg{width:23px;height:23px;}
+  .tl-num{position:absolute;top:1.25rem;right:1.35rem;font-family:var(--serif);font-size:.95rem;color:rgba(143,230,238,.38);}
+  .tl-name{font-family:var(--serif);font-size:1.34rem;letter-spacing:-.02em;color:#f4fbfc;line-height:1.1;}
+  .tl-desc{font-size:.85rem;color:rgba(214,232,238,.6);line-height:1.55;font-weight:300;}
+  .tl-go{margin-top:auto;display:inline-flex;align-items:center;gap:.45rem;font-size:.74rem;font-weight:600;
+    text-transform:uppercase;letter-spacing:.09em;color:#56C9D8;}
+  .tl-go svg{width:15px;height:15px;transition:transform .3s;}
+  .tl-card:hover .tl-go svg{transform:translateX(5px);}
+  @media (max-width:900px){ .tl-grid{grid-template-columns:repeat(2,1fr);} .tl-card{min-height:0;} }
+  @media (max-width:560px){ .tl-grid{grid-template-columns:1fr;} .tl{padding:4rem 1.25rem;} }

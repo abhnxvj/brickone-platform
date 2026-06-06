@@ -1,0 +1,12 @@
+  /* ════════ FUTURISTIC MOTION ════════ */
+  .fx-reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .9s cubic-bezier(0.16,1,0.3,1); }
+  .fx-reveal.fx-in { opacity: 1; transform: translateY(0); }
+  /* bento cards: futuristic cyan glow + top scan line on hover */
+  .bento-card::after { content:''; position:absolute; left:0; right:0; top:0; height:1px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);
+    transform:translateX(-110%); transition:transform .7s ease; pointer-events:none; z-index:2; }
+  .bento-card:hover { border-color:rgba(86,201,216,.45) !important; box-shadow:0 16px 48px rgba(86,201,216,.16) !important; }
+  .bento-card:hover::after { transform:translateX(110%); }
+  @media (prefers-reduced-motion: reduce) {
+    .fx-reveal, .tl-card { opacity:1 !important; transform:none !important; transition:none !important; }
+  }
