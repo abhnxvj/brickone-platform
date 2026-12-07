@@ -36,7 +36,7 @@ brickone/
 ├── index.html               ← Landing page (hero, features, bento, testimonials, AFX, CTA, footer)
 ├── analyze.html             ← Dashboard app (EMI Loan, Affordability, Buy vs Rent, Investment)
 ├── privacy-policy.html      ← Privacy policy page
-├── vectorised-1780399416233.svg  ← Brand logo (used in nav + auth panels of both pages)
+├── logo.svg  ← Brand logo (used in nav + auth panels of both pages)
 ├── vercel.json              ← Vercel deployment config (cleanUrls, no trailing slash)
 │
 ├── css/
