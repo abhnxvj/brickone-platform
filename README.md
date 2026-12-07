@@ -1,4 +1,33 @@
-# BrickOne — Full Project
+# BrickOne
+
+Real estate intelligence platform for home buyers. It helps you compare home loans, check what you can afford, decide between buying and renting, and see how a property stacks up as an investment.
+
+**Live:** https://brick-sigma.vercel.app
+
+## Features
+
+- **EMI loan calculator**: monthly EMI, total interest and a year-by-year amortisation table with charts
+- **Affordability check**: how much home your income and existing EMIs can support
+- **Buy vs Rent**: compares the long-term cost of buying against renting and investing the difference
+- **Investment analysis**: returns on a property over time
+- **EMI stress ratio**: flags when the EMI takes too large a share of income
+- Sign in with email or Google (Supabase), or use it as a guest
+- Light and dark themes, works on mobile
+
+## Tech stack
+
+Plain HTML, CSS and JavaScript (no build step), Chart.js for charts, Supabase for auth, deployed on Vercel.
+
+## Run locally
+
+It's a static site, so any local server works:
+
+```bash
+python -m http.server 8000
+# open http://localhost:8000
+```
+
+Locally, open `analyze.html` with the extension. The extension-free URLs like `/analyze` only work on Vercel because of `cleanUrls`.
 
 ## File Structure
 
